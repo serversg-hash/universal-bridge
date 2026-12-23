@@ -2,7 +2,7 @@
 
 **Let an AI agent see and control your own phone or PC — with your permission, visibly, and with an instant stop button.**
 
-🌐 **Website & downloads:** https://serversg-hash.github.io/universal-bridge/ · ⬇️ [Latest release](https://github.com/serversg-hash/universal-bridge/releases/latest)
+🌐 **Website & downloads:** https://serversg-hash.github.io/universal-bridge/ · ⬇️ [Latest release](https://github.com/serversg-hash/universal-bridge/releases/latest) · 📖 [Wiki](https://github.com/serversg-hash/universal-bridge/wiki)
 
 Universal Bridge is a prototype that turns an Android phone or a Windows PC into a small tool server an AI client can call: take a live screen frame, tap, type, open apps, read approved files. Every capability sits behind an on-device permission toggle that is enforced server-side, screen control shows a rainbow border while it is active, and an emergency disconnect kills access and regenerates the pairing code immediately.
 
