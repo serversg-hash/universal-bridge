@@ -103,6 +103,22 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
 footer a{font-weight:600;color:var(--ink)}
 footer a:hover{color:var(--accent)}
 
+
+.guide{max-width:860px;margin:0 auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:16px;overflow:hidden}
+summary{cursor:pointer;padding:24px 28px;font-size:19px;font-weight:650;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:Fraunces,serif;font-size:28px;color:var(--accent);line-height:1}
+details[open] summary::after{content:"–"}
+.g-body{padding:0 28px 28px;color:var(--muted);font-size:16px}
+.g-body ol,.g-body ul{margin:12px 0 12px 22px;display:grid;gap:9px}
+.g-body b{color:var(--ink)}
+.g-body code{font-family:"JetBrains Mono",monospace;font-size:13.5px;background:var(--bg2);padding:2px 7px;border-radius:6px;color:var(--ink)}
+.g-body pre{background:var(--dark);color:#e8e2d4;border-radius:14px;padding:20px 22px;font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.7;overflow-x:auto;margin:16px 0}
+.g-body table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px}
+.g-body th,.g-body td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.g-body th{color:var(--ink);font-weight:650}
+.callout{background:var(--bg2);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:16px 20px;margin:16px 0}
 @media(max-width:900px){.grid,.steps{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}}
 @media(max-width:620px){.grid,.steps{grid-template-columns:1fr}.nav-links a:not(.nav-cta){display:none}.btn{width:100%;justify-content:center}section{padding:64px 0}.hero{padding:64px 0 48px}}
 </style>
@@ -115,6 +131,7 @@ footer a:hover{color:var(--accent)}
     <a href="#features">Features</a>
     <a href="#safety">Safety</a>
     <a href="#how">How it works</a>
+    <a href="#guides">Guides</a>
     <a href="https://github.com/serversg-hash/universal-bridge">GitHub</a>
     <a class="nav-cta" href="#download">Download</a>
   </div>
@@ -201,6 +218,129 @@ footer a:hover{color:var(--accent)}
     <div class="step"><div class="n">1</div><h3>Install and start</h3><p>Install the APK or run the Windows EXE. Press <b>Start Bridge</b> and note the pairing code on your device.</p></div>
     <div class="step"><div class="n">2</div><h3>Choose permissions</h3><p>Turn on only what you want the agent to reach. Everything sensitive starts switched off.</p></div>
     <div class="step"><div class="n">3</div><h3>Connect your agent</h3><p>Put both on a private network such as free Tailscale, send the code in <code>X-Bridge-Token</code>, and call the tools.</p></div>
+  </div>
+</div></section>
+
+
+<section id="guides" style="padding-top:0"><div class="wrap">
+  <div class="sec-head">
+    <h2>Guides</h2>
+    <p>Everything from the README, step by step — install, connect with Tailscale, and get your agent working.</p>
+  </div>
+  <div class="guide">
+
+  <details open>
+    <summary>1 · Install Tailscale and connect your devices</summary>
+    <div class="g-body">
+      <p>Tailscale is a free private network. It gives your phone and PC a stable <code>100.x.x.x</code> address that works from anywhere — so your AI can reach the bridge without exposing it to the public internet. <b>Never port-forward port 8765.</b></p>
+      <ol>
+        <li>Go to <b>tailscale.com/download</b> and install Tailscale on your <b>phone</b> and your <b>PC</b> (free personal plan).</li>
+        <li>Sign in with the <b>same account</b> (Google / Microsoft / GitHub) on both devices.</li>
+        <li>Turn Tailscale <b>ON</b> on both. On Android, allow the VPN permission when asked.</li>
+        <li>Open the Tailscale app and note each device's <code>100.x.x.x</code> address — that is the address your AI will use, e.g. <code>http://100.x.x.x:8765</code>.</li>
+        <li>Test from the PC (PowerShell — use <code>curl.exe</code>, not <code>curl</code>):</li>
+      </ol>
+      <pre>curl.exe http://100.x.x.x:8765/tools -H "X-Bridge-Token: &lt;pairing-code&gt;"</pre>
+      <p>A list of tools means you are connected. <b>401</b> means the pairing code is wrong. No reply at all means the bridge is not started, or Tailscale is off on one device.</p>
+      <div class="callout">Same Wi-Fi only? You can skip Tailscale and use the <code>192.168.x.x</code> address shown in the app. Tailscale is what makes it work from anywhere.</div>
+    </div>
+  </details>
+
+  <details>
+    <summary>2 · Android guide — install and enable control</summary>
+    <div class="g-body">
+      <ol>
+        <li>Download the <b>APK</b> above, open it, and allow <b>install from unknown sources</b> when Android asks. (Android 8.0+, debug-signed prototype.)</li>
+        <li>Open <b>Universal Bridge</b>, note the 6-digit <b>pairing code</b>, and tap <b>Start Bridge</b>. Allow notifications so the bridge stays alive in the background.</li>
+        <li>Turn on the permissions you want: <b>Files, Apps, Device Info</b> — and for control, <b>Screen Control</b>.</li>
+        <li>Screen Control needs the accessibility service (one-time): tap <b>Open Accessibility Settings → Universal Bridge → ON</b> and confirm the system warning.</li>
+        <li>If the switch is greyed out (Android 13+ restricted settings for sideloaded apps): <b>Settings → Apps → Universal Bridge → ⋮ → Allow restricted settings</b>, then repeat step 4.</li>
+        <li>For the live screen, turn <b>Screen Sharing</b> ON and approve Android's dialog (<b>Entire screen → Start</b>). Android asks every session — no app can bypass that. The dashboard should read <i>Screen sharing LIVE</i>.</li>
+      </ol>
+      <p>While control is active you will see the <b>rainbow border</b> and a ripple exactly where each tap lands. Banking/DRM screens capture blank — that is Android's protection, not a bug. Typed text is never logged, only character counts.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>3 · Windows guide — run the desktop agent</summary>
+    <div class="g-body">
+      <ol>
+        <li>Download <b>UniversalBridgeAgent.exe</b> above and double-click it. SmartScreen may warn about an unknown publisher (unsigned prototype): <b>More info → Run anyway</b>.</li>
+        <li>Note the <b>pairing code</b> on the dashboard and press <b>Start Bridge</b>. Allow Windows Firewall access on <b>Private networks</b>.</li>
+        <li>Turn on <b>Screen Control</b> or <b>Screen Sharing</b> — the floating <b>“Control computer” pill bar</b> and rainbow border appear. The black stop button is emergency disconnect; the mic is push-to-talk; click the bar to open chat. Drag it anywhere.</li>
+        <li>Voice commands work with no API key (English): <code>open notepad</code>, <code>type hello world</code>, <code>press enter</code>, <code>screenshot</code>, <code>scroll down</code>, <code>stop</code>. Check <b>Voice status / Test voice</b> on the dashboard first.</li>
+        <li>Optional: paste a free Gemini API key (aistudio.google.com/apikey) in the dashboard and the bar chat can control the PC itself. Without a key, <b>Send to Muse</b> copies your message and opens muse.ai — paste with Ctrl+V. The bar cannot dial Muse directly; Muse connects <i>in</i> to the agent using your pairing code + Tailscale address.</li>
+        <li>The only folder the AI can read is <code>%USERPROFILE%\UniversalBridgeFiles</code>. Admin windows need the agent run as administrator. Primary monitor only, for now.</li>
+      </ol>
+      <p>Prefer building it yourself? Install Python (tick <b>Add python.exe to PATH</b>), unzip the source, double-click <code>desktop\build_exe.bat</code> — or run <code>run_agent.bat</code> directly. Pure standard library, nothing to pip-install to run.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>4 · Connect an AI — MCP (Cursor / Claude Desktop) and API</summary>
+    <div class="g-body">
+      <p>The MCP wrapper turns the bridge into standard MCP tools (14 tools, including live <code>screen_frame</code>) for Cursor and Claude Desktop. It is in the <code>mcp/</code> folder of the source ZIP — zero dependencies, Python standard library only.</p>
+      <p>Cursor: <b>Settings → MCP → Add new MCP server</b>, or add to <code>~/.cursor/mcp.json</code>. Claude Desktop: <b>Settings → Developer → Edit Config</b>, same block, then restart.</p>
+      <pre>{
+  "mcpServers": {
+    "universal-bridge": {
+      "command": "python3",
+      "args": ["/path/to/universal_bridge_mcp.py"],
+      "env": {
+        "BRIDGE_URL": "http://100.x.x.x:8765",
+        "BRIDGE_TOKEN": "&lt;pairing-code&gt;"
+      }
+    }
+  }
+}</pre>
+      <p>On Windows use <code>python</code> instead of <code>python3</code> and your real path. Then ask the client: <i>“Call device_info and screen_frame from Universal Bridge and tell me what is on the phone.”</i> A 403 on <code>screen_frame</code> means Screen Sharing is off on the device.</p>
+      <p>Direct API (same on phone and PC):</p>
+      <pre>GET  /tools                 tool discovery
+POST /tools/call            {"name":"screen.tap","arguments":{"x":0.5,"y":0.5}}
+GET  /stream                MJPEG live stream (~10 fps)
+Header: X-Bridge-Token: &lt;pairing-code&gt;   ·   wrong/missing → 401 · permission off → 403</pre>
+      <p>Coordinates are normalized 0.0–1.0. ChatGPT cannot connect to a local MCP server directly — that needs a public HTTPS relay and usually ChatGPT Plus. Cursor and Claude Desktop connect free.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>5 · Tool reference</summary>
+    <div class="g-body">
+      <table>
+        <tr><th>Tool</th><th>Permission</th><th>What it does</th></tr>
+        <tr><td><code>device.info</code></td><td>Device Info</td><td>Model / hostname, OS version, battery or RAM, screen</td></tr>
+        <tr><td><code>files.list</code> · <code>files.read</code></td><td>File Access</td><td>Approved folder only, traversal blocked, 1 MB limit</td></tr>
+        <tr><td><code>apps.list</code> · <code>apps.open</code></td><td>App Launch</td><td>Launchable apps and opening them by package/shortcut</td></tr>
+        <tr><td><code>screen.frame</code></td><td>Screen Sharing</td><td>Latest live frame + age/fps; tunable quality/width/fps, no rate limit</td></tr>
+        <tr><td><code>GET /stream</code></td><td>Screen Sharing</td><td>MJPEG live stream, ~10 fps</td></tr>
+        <tr><td><code>screen.screenshot</code></td><td>Screen Control</td><td>Single capture fallback when sharing is off; secure screens blank</td></tr>
+        <tr><td><code>screen.tap</code> · <code>long_press</code> · <code>swipe</code></td><td>Screen Control</td><td>Gestures / mouse, normalized coordinates, ripple shows where</td></tr>
+        <tr><td><code>screen.type</code> · <code>paste_text</code></td><td>Screen Control</td><td>Text into the focused field in one shot; text never logged</td></tr>
+        <tr><td><code>screen.key</code></td><td>Screen Control</td><td>back/home/recents/enter/delete/copy/paste; on PC also ctrl+c, alt+tab, F1–F12</td></tr>
+        <tr><td><code>screen.actions</code></td><td>Screen Control</td><td>Batch up to 50 steps server-side in one call, per-step results</td></tr>
+        <tr><td><code>screen.click_verify</code></td><td>Screen Control</td><td>Tap, then prove it landed by hashing the region before/after</td></tr>
+        <tr><td><code>screen.frame_region</code> · <code>scroll</code> · <code>click</code></td><td>Screen Control</td><td>PC: 2× crop for small text, real wheel scroll, atomic click</td></tr>
+      </table>
+      <p>Control playbook that works: live frame while sharing is on; click the field and verify focus before typing; verify text landed in the right field before Enter; batch only safe sequences; one action + frame check on anything irreversible.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>6 · Security, limits and troubleshooting</summary>
+    <div class="g-body">
+      <ul>
+        <li><b>HTTP only, no TLS.</b> Safe on a private network like Tailscale, unsafe on the open internet. Never expose port 8765 publicly.</li>
+        <li><b>6-digit pairing code</b> is prototype-grade. Regenerate it if you ever shared it. A longer token + rate limiting is the obvious next step.</li>
+        <li><b>Latency honesty:</b> frames arrive in ~60–120 ms, but the AI's decision time per step is seconds. Great for navigation and tasks — not real-time gaming.</li>
+        <li><b>401</b> = wrong pairing code. <b>403</b> = that permission toggle is off on the device. <b>No reply</b> = bridge not started, Tailscale off, or wrong IP.</li>
+        <li><b>Android kills the bridge?</b> Allow notifications, exempt the app from battery optimization, and note Android 15+ caps this foreground-service type at ~6 hours/day.</li>
+        <li><b>Windows bar/border missing?</b> Use the dashboard's <b>Show bar/border</b> test button; check the activity log. Admin windows and anti-cheat games may ignore synthetic input — never use this to cheat online.</li>
+        <li><b>Voice not working?</b> Dashboard shows the exact reason and fix: English speech pack (Settings → Time &amp; Language → Speech) and microphone permission (Settings → Privacy → Microphone). Roman Urdu dictation is not supported by Windows.</li>
+      </ul>
+      <div class="callout">Code signing policy: release binaries are built automatically by GitHub Actions from this public repository on version tags. Only CI-built artifacts from tagged releases are submitted for signing; locally built binaries are never official. Free code signing provided by SignPath.io, certificate by SignPath Foundation (application in progress).</div>
+    </div>
+  </details>
+
   </div>
 </div></section>
 
