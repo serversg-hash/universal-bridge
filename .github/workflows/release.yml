@@ -1,0 +1,78 @@
+name: Build release (APK + EXE + zip)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build Windows EXE
+        working-directory: desktop
+        run: |
+          python -m pip install --upgrade pyinstaller
+          python -m PyInstaller --onefile --noconsole --name UniversalBridgeAgent bridge_agent.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: UniversalBridgeAgent-windows
+          path: desktop/dist/UniversalBridgeAgent.exe
+
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Install Android SDK 34
+        run: |
+          yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0" >/dev/null
+      - name: Build APK
+        run: bash android/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: UniversalBridge-android
+          path: android/UniversalBridge-prototype.apk
+
+  release:
+    needs: [build-exe, build-apk]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make source zip
+        run: |
+          zip -r universal-bridge-source.zip android desktop mcp README.md SECURITY.md CONTRIBUTING.md LICENSE .gitignore -x "*/build/*" "*.keystore" "*.apk"
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'v1.0.0' }}
+          name: Universal Bridge ${{ github.ref_type == 'tag' && github.ref_name || 'v1.0.0' }}
+          body: |
+            **Universal Bridge — first open-source release**
+
+            Let an AI agent see and control your own phone or PC — with your permission, visibly, and with an instant stop button.
+
+            **Downloads**
+            - `UniversalBridge-prototype.apk` — Android app (v0.7.0 prototype, debug-signed)
+            - `UniversalBridgeAgent.exe` — Windows desktop agent (double-click to run; SmartScreen: More info → Run anyway)
+            - `universal-bridge-source.zip` — full source (Android + desktop + MCP wrapper)
+
+            ⚠️ Read SECURITY.md first. Never expose port 8765 to the public internet — use a private network like Tailscale.
+          files: |
+            artifacts/UniversalBridgeAgent-windows/UniversalBridgeAgent.exe
+            artifacts/UniversalBridge-android/UniversalBridge-prototype.apk
+            universal-bridge-source.zip

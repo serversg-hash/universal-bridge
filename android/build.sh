@@ -3,12 +3,16 @@
 # (Gradle not required; zero external dependencies, framework APIs only.)
 set -euo pipefail
 
-TOOLCHAIN="$HOME/workspace/android-toolchain"
-export JAVA_HOME="$TOOLCHAIN/jdk17"
-export PATH="$JAVA_HOME/bin:$PATH"
-BT="$TOOLCHAIN/android-sdk/build-tools/34.0.0"
-ANDROID_JAR="$TOOLCHAIN/android-sdk/platforms/android-34/android.jar"
-PROJ="$HOME/workspace/universal-bridge"
+# Toolchain locations can be overridden for CI:
+#   JAVA_HOME, ANDROID_SDK_ROOT (or ANDROID_HOME), BUILD_TOOLS_VERSION
+PROJ="$(cd "$(dirname "$0")" && pwd)"
+SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/workspace/android-toolchain/android-sdk}}"
+if [ -z "${JAVA_HOME:-}" ] && [ -d "$HOME/workspace/android-toolchain/jdk17" ]; then
+  export JAVA_HOME="$HOME/workspace/android-toolchain/jdk17"
+fi
+export PATH="${JAVA_HOME:+$JAVA_HOME/bin:}$PATH"
+BT="$SDK/build-tools/${BUILD_TOOLS_VERSION:-34.0.0}"
+ANDROID_JAR="$SDK/platforms/android-34/android.jar"
 BUILD="$PROJ/build"
 rm -rf "$BUILD"
 mkdir -p "$BUILD/gen" "$BUILD/classes" "$BUILD/dex"
