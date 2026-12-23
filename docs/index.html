@@ -104,6 +104,13 @@ footer a{font-weight:600;color:var(--ink)}
 footer a:hover{color:var(--accent)}
 
 
+
+.showcase{display:grid;grid-template-columns:1fr 380px;gap:64px;align-items:center}
+.showcase h2{text-align:left}
+.showcase .lead{color:var(--muted);font-size:18px;margin-bottom:26px}
+.video-phone{background:var(--dark);border-radius:44px;padding:12px;box-shadow:0 40px 90px rgba(26,24,21,.30);max-width:380px;margin:0 auto;width:100%}
+.video-phone video{width:100%;display:block;border-radius:34px;aspect-ratio:9/16;object-fit:cover;background:#f5f1e8}
+@media(max-width:900px){.showcase{grid-template-columns:1fr}}
 .guide{max-width:860px;margin:0 auto}
 details{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:16px;overflow:hidden}
 summary{cursor:pointer;padding:24px 28px;font-size:19px;font-weight:650;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
@@ -172,6 +179,24 @@ details[open] summary::after{content:"–"}
 <span class="dim">→ screen.tap · screen.type · apps.open · files.read …</span></pre>
   </div>
 </div></header>
+
+
+<section id="showcase" style="padding-top:24px"><div class="wrap">
+  <div class="showcase">
+    <div>
+      <h2>Watch it work.</h2>
+      <p class="lead">Forty-five seconds: live screen, precise taps, permission toggles, the rainbow border, and one-tap emergency disconnect — exactly as it runs on your phone and PC.</p>
+      <div class="downloads" style="justify-content:flex-start">
+        <a class="btn btn-primary" href="https://github.com/serversg-hash/universal-bridge/releases/latest/download/UniversalBridgeAgent.exe"><span>Download for Windows<small>UniversalBridgeAgent.exe</small></span></a>
+        <a class="btn btn-dark" href="https://github.com/serversg-hash/universal-bridge/releases/latest/download/UniversalBridge-prototype.apk"><span>Download for Android<small>UniversalBridge-prototype.apk</small></span></a>
+      </div>
+      <p class="hero-note">Tested on Pixel 7a, Infinix 10 Pro and Windows 10. iOS coming soon.</p>
+    </div>
+    <div class="video-phone">
+      <video src="promo.mp4" poster="promo-poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+    </div>
+  </div>
+</div></section>
 
 <section id="features"><div class="wrap">
   <div class="sec-head">
