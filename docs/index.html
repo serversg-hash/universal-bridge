@@ -3,147 +3,223 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Universal Bridge — Let an AI control your own phone & PC, with your permission</title>
-<meta name="description" content="Universal Bridge is an open-source prototype that lets an AI agent see and control your own Android phone or Windows PC — visibly, with permission toggles and an instant stop button.">
+<title>Universal Bridge — Your devices, in your agent's hands</title>
+<meta name="description" content="Universal Bridge lets an AI agent see and control your own Android phone or Windows PC — visibly, with permission toggles and an instant stop button. Open source, MIT.">
 <link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#070a14;--bg2:#0b1020;--card:#10172c;--line:#1e2a4a;--text:#eef2ff;--muted:#9aa7c7;--accent:#4f8cff;--accent2:#a855f7}
+:root{
+  --bg:#f5f1e8; --bg2:#efe9db; --ink:#1a1815; --muted:#6b655c; --line:#ddd5c3;
+  --card:#fbf9f3; --accent:#c15f3c; --accent-dark:#a34e30; --dark:#1f1e1c; --dark2:#2a2926;
+}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.rainbow{height:5px;background:linear-gradient(90deg,#ff3b30,#ff9500,#ffcc00,#34c759,#007aff,#af52de,#ff3b30);background-size:200% 100%;animation:slide 6s linear infinite}
-@keyframes slide{to{background-position:200% 0}}
-nav{display:flex;justify-content:space-between;align-items:center;padding:18px 6vw;position:sticky;top:0;background:rgba(7,10,20,.85);backdrop-filter:blur(12px);z-index:10;border-bottom:1px solid var(--line)}
-.logo{display:flex;gap:12px;align-items:center;font-weight:800;font-size:20px}
-.logo img{width:38px;height:38px}
-.navlinks{display:flex;gap:26px;color:var(--muted);font-weight:600}
-.navlinks a:hover{color:#fff}
-.hero{text-align:center;padding:90px 6vw 70px;background:radial-gradient(900px 480px at 50% -10%,rgba(79,140,255,.28),transparent 65%),radial-gradient(700px 420px at 85% 10%,rgba(168,85,247,.20),transparent 60%)}
-.badge{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:14px;font-weight:600;background:rgba(16,23,44,.7)}
-h1{font-size:clamp(40px,7vw,76px);line-height:1.05;letter-spacing:-.02em;margin:26px auto 20px;max-width:920px}
-h1 .grad{background:linear-gradient(90deg,#4f8cff,#a855f7,#ff5fa2);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--muted);font-size:clamp(17px,2.4vw,21px);max-width:760px;margin:0 auto 38px}
-.downloads{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 28px;border-radius:16px;font-weight:800;font-size:17px;transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn small{display:block;font-size:12px;font-weight:600;opacity:.75;text-align:left}
-.btn-win{background:linear-gradient(135deg,#2563eb,#4f8cff);color:#fff;box-shadow:0 12px 34px rgba(79,140,255,.35)}
-.btn-and{background:linear-gradient(135deg,#16a34a,#34c759);color:#fff;box-shadow:0 12px 34px rgba(52,199,89,.30)}
-.btn-ghost{border:1px solid var(--line);background:var(--card);color:var(--text)}
-.note{margin-top:18px;color:var(--muted);font-size:14px}
-.demo{max-width:980px;margin:56px auto 0;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,#0d1428,#0a0f20);padding:22px;text-align:left;box-shadow:0 30px 80px rgba(0,0,0,.45)}
-.demo-bar{display:flex;gap:8px;margin-bottom:16px}
-.dot{width:12px;height:12px;border-radius:50%}
-pre{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:14px;overflow-x:auto;color:#c7d6ff}
-pre .c{color:#5f6f96}pre .g{color:#34c759}pre .y{color:#ffcc00}
-section{padding:80px 6vw;max-width:1180px;margin:0 auto}
-h2{font-size:clamp(30px,4.5vw,44px);letter-spacing:-.02em;text-align:center;margin-bottom:14px}
-.lead{text-align:center;color:var(--muted);max-width:720px;margin:0 auto 46px;font-size:18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
-.card .ic{font-size:32px;margin-bottom:14px}
-.card h3{font-size:20px;margin-bottom:8px}
-.card p{color:var(--muted)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;counter-reset:step}
-.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;position:relative}
-.step::before{counter-increment:step;content:counter(step);position:absolute;top:-16px;left:24px;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800}
-.step h3{margin:10px 0 8px}.step p{color:var(--muted)}
-.safety{background:linear-gradient(135deg,rgba(79,140,255,.14),rgba(168,85,247,.12));border:1px solid var(--line);border-radius:24px;padding:44px}
-.safety ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:26px}
-.safety li{background:rgba(7,10,20,.55);border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--muted)}
-.safety li b{color:#fff;display:block;margin-bottom:4px}
-.cta{text-align:center;background:radial-gradient(700px 360px at 50% 0%,rgba(79,140,255,.25),transparent 65%);border:1px solid var(--line);border-radius:26px;padding:60px 30px}
-footer{border-top:1px solid var(--line);padding:36px 6vw;color:var(--muted);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-@media(max-width:640px){.navlinks{display:none}.btn{width:100%;justify-content:center}}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+
+nav{position:sticky;top:0;z-index:20;background:rgba(245,241,232,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.01em}
+.logo img{width:30px;height:30px}
+.nav-links{display:flex;align-items:center;gap:30px;font-size:15px;font-weight:500;color:var(--muted)}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--ink);color:#fff!important;padding:9px 18px;border-radius:999px;font-weight:600}
+.nav-cta:hover{background:#000}
+
+.hero{padding:96px 0 72px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);background:var(--card);padding:7px 16px;border-radius:999px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+h1{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:clamp(44px,7vw,84px);line-height:1.04;letter-spacing:-.015em;margin:30px auto 24px;max-width:900px}
+h1 em{font-style:italic;color:var(--accent)}
+.sub{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:680px;margin:0 auto 40px}
+.downloads{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:15px 26px;border-radius:14px;font-weight:600;font-size:16px;transition:all .18s;border:1px solid transparent}
+.btn svg{width:20px;height:20px;flex:none}
+.btn small{display:block;font-size:12px;font-weight:500;opacity:.7;text-align:left;line-height:1.3}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 28px rgba(193,95,60,.28)}
+.btn-primary:hover{background:var(--accent-dark);transform:translateY(-2px)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#000;transform:translateY(-2px)}
+.btn-ghost{border-color:var(--line);background:var(--card);color:var(--ink)}
+.btn-ghost:hover{border-color:#c9bfa5;transform:translateY(-2px)}
+.hero-note{margin-top:20px;font-size:14px;color:var(--muted)}
+.hero-note code{font-family:"JetBrains Mono",monospace;font-size:13px;background:var(--bg2);padding:2px 7px;border-radius:6px}
+
+.terminal{max-width:860px;margin:64px auto 0;background:var(--dark);border-radius:18px;overflow:hidden;text-align:left;box-shadow:0 40px 90px rgba(26,24,21,.28)}
+.term-head{display:flex;align-items:center;gap:8px;padding:14px 18px;background:var(--dark2);border-bottom:1px solid #3a3936}
+.term-head i{width:12px;height:12px;border-radius:50%}
+.term-head span{margin-left:10px;color:#a39e93;font-size:13px;font-family:"JetBrains Mono",monospace}
+.terminal pre{padding:26px 28px;font-family:"JetBrains Mono",monospace;font-size:14.5px;line-height:1.75;color:#e8e2d4;overflow-x:auto}
+pre .dim{color:#8a857a}pre .str{color:#e8a87c}pre .ok{color:#9ec49a}pre .kw{color:#d97757}
+
+section{padding:96px 0}
+.sec-head{max-width:680px;margin:0 auto 56px;text-align:center}
+h2{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:clamp(34px,4.6vw,52px);line-height:1.12;letter-spacing:-.015em;margin-bottom:16px}
+.sec-head p{color:var(--muted);font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(26,24,21,.08)}
+.card .num{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--accent);font-weight:600;letter-spacing:.06em}
+.card h3{font-size:20px;font-weight:650;margin:14px 0 10px;letter-spacing:-.01em}
+.card p{color:var(--muted);font-size:15.5px}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split h2{text-align:left}
+.split .lead{color:var(--muted);font-size:18px;margin-bottom:28px}
+.checks{list-style:none;display:grid;gap:18px}
+.checks li{display:flex;gap:14px}
+.checks svg{width:22px;height:22px;flex:none;margin-top:3px;color:var(--accent)}
+.checks b{display:block;font-size:16px}
+.checks span{color:var(--muted);font-size:15px}
+.phone{background:var(--dark);border-radius:36px;padding:14px;box-shadow:0 40px 90px rgba(26,24,21,.30);max-width:380px;margin:0 auto;width:100%}
+.screen{background:#141311;border-radius:26px;padding:26px 22px;position:relative;overflow:hidden}
+.screen::before{content:"";position:absolute;inset:0;border-radius:26px;padding:3px;background:linear-gradient(135deg,#ff3b30,#ff9500,#ffcc00,#34c759,#007aff,#af52de);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.screen h4{color:#f5f1e8;font-size:17px;margin-bottom:4px}
+.screen .status{color:#9ec49a;font-size:13px;font-weight:600;margin-bottom:20px}
+.toggle{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px solid #2c2b28;color:#d8d2c2;font-size:15px}
+.pill{width:46px;height:27px;border-radius:999px;background:#3a3936;position:relative;flex:none}
+.pill::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#8a857a;transition:all .2s}
+.pill.on{background:var(--accent)}.pill.on::after{left:22px;background:#fff}
+.stop{margin-top:20px;background:#b3382c;color:#fff;text-align:center;padding:13px;border-radius:12px;font-weight:700;font-size:15px}
+.code-row{margin-top:16px;display:flex;justify-content:space-between;color:#8a857a;font-size:13px;font-family:"JetBrains Mono",monospace}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{padding:32px;border-top:2px solid var(--ink)}
+.step .n{font-family:Fraunces,serif;font-size:44px;color:var(--accent);line-height:1}
+.step h3{font-size:19px;margin:16px 0 8px}
+.step p{color:var(--muted);font-size:15.5px}
+.step code{font-family:"JetBrains Mono",monospace;font-size:13px;background:var(--bg2);padding:2px 7px;border-radius:6px}
+
+.cta{background:var(--dark);color:#f5f1e8;border-radius:28px;padding:72px 40px;text-align:center}
+.cta h2{color:#f5f1e8}
+.cta p{color:#a39e93;max-width:560px;margin:0 auto 36px;font-size:18px}
+.cta .btn-ghost{background:transparent;border-color:#45433e;color:#f5f1e8}
+.cta .btn-ghost:hover{border-color:#6b675e}
+
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:15px}
+.foot-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{font-weight:600;color:var(--ink)}
+footer a:hover{color:var(--accent)}
+
+@media(max-width:900px){.grid,.steps{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}}
+@media(max-width:620px){.grid,.steps{grid-template-columns:1fr}.nav-links a:not(.nav-cta){display:none}.btn{width:100%;justify-content:center}section{padding:64px 0}.hero{padding:64px 0 48px}}
 </style>
 </head>
 <body>
-<div class="rainbow"></div>
-<nav>
-  <a class="logo" href="#"><img src="icon.png" alt="Universal Bridge logo">Universal Bridge</a>
-  <div class="navlinks">
-    <a href="#features">Features</a><a href="#how">How it works</a><a href="#safety">Safety</a>
+
+<nav><div class="wrap nav-in">
+  <a class="logo" href="#"><img src="icon.png" alt="">Universal Bridge</a>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#safety">Safety</a>
+    <a href="#how">How it works</a>
     <a href="https://github.com/serversg-hash/universal-bridge">GitHub</a>
+    <a class="nav-cta" href="#download">Download</a>
   </div>
-</nav>
+</div></nav>
 
-<header class="hero">
-  <span class="badge">🌈 Open source · MIT License · Android + Windows + MCP</span>
-  <h1>Let an AI control your own phone &amp; PC — <span class="grad">with your permission.</span></h1>
-  <p class="sub">Universal Bridge turns your Android phone or Windows PC into a small tool server an AI agent can call: see the live screen, tap, type, open apps. Every capability sits behind a permission toggle, control is always visible, and one tap stops everything.</p>
-  <div class="downloads">
-    <a class="btn btn-win" href="https://github.com/serversg-hash/universal-bridge/releases/latest/download/UniversalBridgeAgent.exe">🪟<span>Download for Windows<small>UniversalBridgeAgent.exe · v1.0.1</small></span></a>
-    <a class="btn btn-and" href="https://github.com/serversg-hash/universal-bridge/releases/latest/download/UniversalBridge-prototype.apk">🤖<span>Download for Android<small>UniversalBridge-prototype.apk · v0.7.0</small></span></a>
-    <a class="btn btn-ghost" href="https://github.com/serversg-hash/universal-bridge">⭐<span>View on GitHub<small>Source code · MIT</small></span></a>
+<header class="hero"><div class="wrap">
+  <span class="eyebrow"><i></i>Open source · MIT License</span>
+  <h1>Your devices,<br>in your agent's <em>hands.</em></h1>
+  <p class="sub">Universal Bridge lets an AI agent see and control your own Android phone or Windows PC — visibly, with permission toggles for every capability, and an instant stop button.</p>
+  <div class="downloads" id="download">
+    <a class="btn btn-primary" href="https://github.com/serversg-hash/universal-bridge/releases/latest/download/UniversalBridgeAgent.exe">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3zM12 4.2 21 3v8.5h-9zM3 13h7.5v7.1L3 19zM12 13h9v8l-9-1.2z"/></svg>
+      <span>Download for Windows<small>UniversalBridgeAgent.exe</small></span></a>
+    <a class="btn btn-dark" href="https://github.com/serversg-hash/universal-bridge/releases/latest/download/UniversalBridge-prototype.apk">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 18c0 .6.4 1 1 1h1v3c0 .6.4 1 1 1s1-.4 1-1v-3h4v3c0 .6.4 1 1 1s1-.4 1-1v-3h1c.6 0 1-.4 1-1V9H6zm11.7-11.3-1.6 1.6A6.9 6.9 0 0 0 12 7c-1.5 0-2.9.5-4.1 1.3L6.3 6.7c-.2-.2-.5-.2-.7 0s-.2.5 0 .7L7.4 9H6c-.6 0-1 .4-1 1v7h14v-7c0-.6-.4-1-1-1h-1.4l1.8-1.6c.2-.2.2-.5 0-.7-.2-.2-.5-.2-.7 0zM9.5 14.5c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1zm5 0c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1z"/></svg>
+      <span>Download for Android<small>UniversalBridge-prototype.apk</small></span></a>
+    <a class="btn btn-ghost" href="https://github.com/serversg-hash/universal-bridge">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
+      <span>View source<small>github.com/serversg-hash</small></span></a>
   </div>
-  <p class="note">Free &amp; open source. Windows SmartScreen may say “unknown publisher” (unsigned prototype) — choose <b>More info → Run anyway</b>, or build from source.</p>
+  <p class="hero-note">Free, no account. Windows may warn about an unknown publisher — choose <code>More info → Run anyway</code>, or build from source.</p>
 
-  <div class="demo">
-    <div class="demo-bar"><span class="dot" style="background:#ff3b30"></span><span class="dot" style="background:#ffcc00"></span><span class="dot" style="background:#34c759"></span></div>
-<pre><span class="c"># AI client → your device (private network, e.g. Tailscale)</span>
-curl http://&lt;device-ip&gt;:8765/tools -H <span class="y">"X-Bridge-Token: &lt;pairing-code&gt;"</span>
+  <div class="terminal">
+    <div class="term-head"><i style="background:#e0655a"></i><i style="background:#e0b45a"></i><i style="background:#7fb069"></i><span>agent — universal-bridge</span></div>
+<pre><span class="dim"># Point any AI client at your device, on your private network</span>
+<span class="kw">curl</span> http://&lt;device-ip&gt;:8765/tools \
+  -H <span class="str">"X-Bridge-Token: &lt;pairing-code&gt;"</span>
 
-curl -X POST http://&lt;device-ip&gt;:8765/tools/call \
-  -H <span class="y">"X-Bridge-Token: &lt;pairing-code&gt;"</span> -H <span class="y">"Content-Type: application/json"</span> \
-  -d <span class="y">'{"name":"screen.frame","arguments":{}}'</span>
-<span class="g">→ live screen frame, ~10 fps, age ~60–120 ms</span></pre>
+<span class="kw">curl</span> -X POST http://&lt;device-ip&gt;:8765/tools/call \
+  -H <span class="str">"X-Bridge-Token: &lt;pairing-code&gt;"</span> \
+  -d <span class="str">'{"name":"screen.frame","arguments":{}}'</span>
+
+<span class="ok">→ live frame · 10 fps · ~60–120 ms old</span>
+<span class="dim">→ screen.tap · screen.type · apps.open · files.read …</span></pre>
   </div>
-</header>
+</div></header>
 
-<section id="features">
-  <h2>What it can do</h2>
-  <p class="lead">One protocol for phone and PC. Zero dependencies on both sides.</p>
+<section id="features"><div class="wrap">
+  <div class="sec-head">
+    <h2>One protocol.<br>Phone and PC.</h2>
+    <p>Zero dependencies on both sides. The same tools, the same permissions model, whether the agent is driving your pocket or your desk.</p>
+  </div>
   <div class="grid">
-    <div class="card"><div class="ic">📺</div><h3>Live screen</h3><p>Real-time screen frames and MJPEG streaming (~10 fps) so the AI sees exactly what you see — not stale screenshots.</p></div>
-    <div class="card"><div class="ic">👆</div><h3>Tap, swipe, type</h3><p>Precise taps, swipes, batch actions and one-shot text typing, with click verification and focus guards.</p></div>
-    <div class="card"><div class="ic">🌈</div><h3>Visible control</h3><p>A rainbow border frames the screen while control is active. Tap ripples show every action. Nothing happens invisibly.</p></div>
-    <div class="card"><div class="ic">🎙️</div><h3>Voice bar (Windows)</h3><p>A floating “Control computer” pill with mic and stop button. Local voice commands work with no API key.</p></div>
-    <div class="card"><div class="ic">🔌</div><h3>MCP wrapper</h3><p>Use the bridge as tools inside MCP clients like Cursor and Claude Desktop. Zero-dependency Python wrapper included.</p></div>
-    <div class="card"><div class="ic">📁</div><h3>Apps &amp; files</h3><p>List and open apps, read files only from folders you approve. Path traversal is blocked server-side.</p></div>
+    <div class="card"><div class="num">01</div><h3>Live screen</h3><p>Real-time frames and MJPEG streaming at ~10 fps, so the agent reacts to what is on screen now — not a stale screenshot.</p></div>
+    <div class="card"><div class="num">02</div><h3>Tap, swipe, type</h3><p>Precise gestures, batched action sequences, and one-shot text entry with focus guards and click verification.</p></div>
+    <div class="card"><div class="num">03</div><h3>Visible control</h3><p>A rainbow border frames the screen while control is active, and every tap leaves a ripple. Nothing happens invisibly.</p></div>
+    <div class="card"><div class="num">04</div><h3>Voice bar on Windows</h3><p>A floating control pill with microphone and stop button. Local voice commands work with no API key at all.</p></div>
+    <div class="card"><div class="num">05</div><h3>MCP wrapper</h3><p>Expose the bridge as tools inside MCP clients like Cursor and Claude Desktop, with a zero-dependency Python wrapper.</p></div>
+    <div class="card"><div class="num">06</div><h3>Apps &amp; files</h3><p>List and open apps; read files only from folders you approve. Path traversal is blocked on the device itself.</p></div>
   </div>
-</section>
+</div></section>
 
-<section id="how">
-  <h2>How it works</h2>
-  <p class="lead">Three steps, no account, no cloud server of ours in the middle.</p>
+<section id="safety" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="split">
+    <div>
+      <h2>Permission first,<br>by design.</h2>
+      <p class="lead">This is remote control of your own device — so it is built to be explicit, visible, and instantly revocable.</p>
+      <ul class="checks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><div><b>Pairing code on every request</b><span>The 6-digit code shown on your device. Wrong code, no access.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><div><b>Toggles enforced server-side</b><span>Screen control and sharing default to off. A disabled permission is blocked, not just hidden.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><div><b>Emergency disconnect</b><span>One tap stops the server, turns control off, and regenerates the pairing code.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><div><b>Typed text is never logged</b><span>Only character counts are recorded — never what was typed.</span></div></li>
+      </ul>
+    </div>
+    <div class="phone"><div class="screen">
+      <h4>Universal Bridge</h4>
+      <div class="status">● Bridge running · port 8765</div>
+      <div class="toggle">Files <span class="pill on"></span></div>
+      <div class="toggle">Apps <span class="pill on"></span></div>
+      <div class="toggle">Screen control <span class="pill on"></span></div>
+      <div class="toggle">Screen sharing <span class="pill"></span></div>
+      <div class="stop">Emergency disconnect</div>
+      <div class="code-row"><span>PAIRING CODE</span><span>• • • • • •</span></div>
+    </div></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="sec-head">
+    <h2>Running in three steps</h2>
+    <p>No account, no cloud middleman. Your agent talks to your device on your own private network.</p>
+  </div>
   <div class="steps">
-    <div class="step"><h3>Install &amp; start</h3><p>Install the APK or run the Windows EXE. Press <b>Start Bridge</b> and note the 6-digit pairing code shown on your device.</p></div>
-    <div class="step"><h3>Choose permissions</h3><p>Turn on only what you want: files, apps, screen control, screen sharing. Control and sharing default to <b>OFF</b>.</p></div>
-    <div class="step"><h3>Connect your AI</h3><p>Point your AI client at the device on your private network (e.g. free Tailscale) with the pairing code. Done.</p></div>
+    <div class="step"><div class="n">1</div><h3>Install and start</h3><p>Install the APK or run the Windows EXE. Press <b>Start Bridge</b> and note the pairing code on your device.</p></div>
+    <div class="step"><div class="n">2</div><h3>Choose permissions</h3><p>Turn on only what you want the agent to reach. Everything sensitive starts switched off.</p></div>
+    <div class="step"><div class="n">3</div><h3>Connect your agent</h3><p>Put both on a private network such as free Tailscale, send the code in <code>X-Bridge-Token</code>, and call the tools.</p></div>
   </div>
-</section>
+</div></section>
 
-<section id="safety">
-  <div class="safety">
-    <h2>Safety first, by design</h2>
-    <p class="lead" style="margin-bottom:0">This software gives remote control of a device — so it is built to be permission-first and visible.</p>
-    <ul>
-      <li><b>🔐 Pairing code</b>Every request must carry the code shown on your device. Wrong code → rejected.</li>
-      <li><b>🎚️ Permission toggles</b>Enforced on the device server, not just hidden in the UI. Disabled → blocked.</li>
-      <li><b>🛑 Emergency disconnect</b>One tap stops the server, turns control off, and regenerates the pairing code.</li>
-      <li><b>🙈 Typed text never logged</b>Only character counts are recorded — never what was typed.</li>
-      <li><b>🏠 Private network only</b>Use Tailscale or your LAN. Never expose port 8765 to the public internet.</li>
-      <li><b>📖 Fully open source</b>Read every line before you run it. MIT licensed, contributions welcome.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
+<section style="padding-top:0"><div class="wrap">
   <div class="cta">
-    <h2>Try Universal Bridge today</h2>
-    <p class="lead">Working prototype, tested live on a Pixel 7a and a Windows 10 PC. Expect rough edges — and help us smooth them.</p>
+    <h2>Try Universal Bridge</h2>
+    <p>A working prototype, tested live on a Pixel 7a and a Windows 10 PC. Read the source, run it, and help smooth the rough edges.</p>
     <div class="downloads">
-      <a class="btn btn-win" href="https://github.com/serversg-hash/universal-bridge/releases/latest/download/UniversalBridgeAgent.exe">🪟<span>Windows EXE<small>Free download</small></span></a>
-      <a class="btn btn-and" href="https://github.com/serversg-hash/universal-bridge/releases/latest/download/UniversalBridge-prototype.apk">🤖<span>Android APK<small>Free download</small></span></a>
-      <a class="btn btn-ghost" href="https://github.com/serversg-hash/universal-bridge/releases/latest/download/universal-bridge-source.zip">📦<span>Source ZIP<small>Android + desktop + MCP</small></span></a>
+      <a class="btn btn-primary" href="https://github.com/serversg-hash/universal-bridge/releases/latest/download/UniversalBridgeAgent.exe"><span>Windows EXE<small>Free download</small></span></a>
+      <a class="btn btn-ghost" href="https://github.com/serversg-hash/universal-bridge/releases/latest/download/UniversalBridge-prototype.apk"><span>Android APK<small>Free download</small></span></a>
+      <a class="btn btn-ghost" href="https://github.com/serversg-hash/universal-bridge/releases/latest/download/universal-bridge-source.zip"><span>Source ZIP<small>Android + desktop + MCP</small></span></a>
     </div>
   </div>
-</section>
+</div></section>
 
-<footer>
-  <span>Universal Bridge — built by <b>Muhammad Sufiyan</b> (Karachi, Pakistan), December 2026.</span>
-  <span><a href="https://github.com/serversg-hash/universal-bridge">GitHub</a> · <a href="https://github.com/serversg-hash/universal-bridge/releases">Releases</a> · MIT License</span>
-</footer>
-<div class="rainbow"></div>
+<footer><div class="wrap foot-in">
+  <span>Universal Bridge — built by <b>Muhammad Sufiyan</b>, Karachi, Pakistan · December 2026</span>
+  <span><a href="https://github.com/serversg-hash/universal-bridge">GitHub</a> &nbsp;·&nbsp; <a href="https://github.com/serversg-hash/universal-bridge/releases">Releases</a> &nbsp;·&nbsp; MIT License</span>
+</div></footer>
+
 </body>
 </html>
