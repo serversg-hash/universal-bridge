@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_description">Lets Universal Bridge show a rainbow border while the AI is in control and perform taps, swipes and typing into the focused text field on your behalf, only while you have Screen Control turned ON in the app. Every action is written to the activity log. Turn Screen Control off or use Emergency Disconnect to stop it instantly.</string>
+</resources>

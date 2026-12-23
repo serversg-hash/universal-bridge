@@ -1,0 +1,21 @@
+# Secrets — never commit these
+bridge_config.json
+*.keystore
+*.jks
+.env
+tools/phone.sh
+tools/pc.sh
+
+# Build outputs
+build/
+dist/
+*.apk
+*.apk.idsig
+*.exe
+__pycache__/
+*.pyc
+
+# Local media / promo renders
+*.mp4
+*.mp3
+*.wav
