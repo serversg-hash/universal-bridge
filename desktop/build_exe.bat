@@ -6,7 +6,7 @@ python --version || (echo Python not found. Install from python.org and tick "Ad
 echo Installing PyInstaller (free, one time)...
 python -m pip install --upgrade pyinstaller
 echo Building UniversalBridgeAgent.exe ...
-python -m PyInstaller --onefile --noconsole --name UniversalBridgeAgent bridge_agent.py
+python -m PyInstaller --onefile --noconsole --noupx --name UniversalBridgeAgent --icon icon.ico --version-file version_info.txt bridge_agent.py
 echo.
 echo Done! Your EXE is in the dist folder: dist\UniversalBridgeAgent.exe
 echo Copy it anywhere and double-click to run.

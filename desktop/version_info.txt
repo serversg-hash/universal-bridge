@@ -1,0 +1,15 @@
+VSVersionInfo(
+  ffi=FixedFileInfo(filevers=(1, 0, 1, 0), prodvers=(1, 0, 1, 0), mask=0x3f, flags=0x0, OS=0x40004, fileType=0x1, subtype=0x0, date=(0, 0)),
+  kids=[
+    StringFileInfo([StringTable('040904B0', [
+      StringStruct('CompanyName', 'Muhammad Sufiyan'),
+      StringStruct('FileDescription', 'Universal Bridge Agent - let an AI agent control your own PC with your permission'),
+      StringStruct('FileVersion', '1.0.1'),
+      StringStruct('InternalName', 'UniversalBridgeAgent'),
+      StringStruct('LegalCopyright', 'Copyright (c) 2026 Muhammad Sufiyan, MIT License'),
+      StringStruct('OriginalFilename', 'UniversalBridgeAgent.exe'),
+      StringStruct('ProductName', 'Universal Bridge'),
+      StringStruct('ProductVersion', '1.0.1')])]),
+    VarFileInfo([VarStruct('Translation', [1033, 1200])])
+  ]
+)

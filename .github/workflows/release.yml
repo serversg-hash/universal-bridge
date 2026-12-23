@@ -21,7 +21,7 @@ jobs:
         working-directory: desktop
         run: |
           python -m pip install --upgrade pyinstaller
-          python -m PyInstaller --onefile --noconsole --name UniversalBridgeAgent bridge_agent.py
+          python -m PyInstaller --onefile --noconsole --noupx --name UniversalBridgeAgent --icon icon.ico --version-file version_info.txt bridge_agent.py
       - uses: actions/upload-artifact@v4
         with:
           name: UniversalBridgeAgent-windows
@@ -68,7 +68,7 @@ jobs:
 
             **Downloads**
             - `UniversalBridge-prototype.apk` — Android app (v0.7.0 prototype, debug-signed)
-            - `UniversalBridgeAgent.exe` — Windows desktop agent (double-click to run; SmartScreen: More info → Run anyway)
+            - `UniversalBridgeAgent.exe` — Windows desktop agent (double-click to run; if Windows SmartScreen says unknown publisher: More info → Run anyway (unsigned prototype; code signing application in progress))
             - `universal-bridge-source.zip` — full source (Android + desktop + MCP wrapper)
 
             ⚠️ Read SECURITY.md first. Never expose port 8765 to the public internet — use a private network like Tailscale.

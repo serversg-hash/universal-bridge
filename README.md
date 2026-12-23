@@ -63,3 +63,16 @@ curl -X POST http://<device-ip>:8765/tools/call \
 ## License
 
 [MIT](LICENSE) — free to use, modify, and share. Contributions welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+
+## Code signing policy
+
+Windows binaries in Releases are built automatically by GitHub Actions from this
+public repository (`.github/workflows/release.yml`) on version tags. Only
+CI-built artifacts from tagged releases of this repository are submitted for
+signing; locally built binaries are never signed or distributed as official.
+
+Free code signing provided by SignPath.io, certificate by SignPath Foundation
+(application in progress — until it is approved, the EXE is unsigned and
+Windows SmartScreen may show "unknown publisher": choose **More info → Run
+anyway**, or build it yourself from source with `desktop/build_exe.bat`).
