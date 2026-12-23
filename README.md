@@ -8,7 +8,7 @@ Universal Bridge is a prototype that turns an Android phone or a Windows PC into
 
 Built by Muhammad Sufiyan (Karachi, Pakistan), December 2026.
 
-> **Status: working prototype, not a finished product.** It was built and tested live on one Pixel 7a and one Windows 10 PC. Expect rough edges. Read [SECURITY.md](SECURITY.md) before running it — this software gives remote control of a device, and it must never be exposed directly to the public internet.
+> **Status: working prototype, not a finished product.** It was built and tested live on a Pixel 7a, an Infinix 10 Pro, and a Windows 10 PC. Expect rough edges. Read [SECURITY.md](SECURITY.md) before running it — this software gives remote control of a device, and it must never be exposed directly to the public internet.
 
 ## What's in here
 
@@ -59,7 +59,7 @@ curl -X POST http://<device-ip>:8765/tools/call \
 
 - HTTP only (no TLS) — safe on a private network like Tailscale, unsafe on the open internet.
 - 6-digit pairing code is a prototype-grade secret; a longer token + rate limiting is the obvious next step.
-- Android and Windows only so far; macOS/Linux agents are planned.
+- Android and Windows so far; **iOS version coming soon**, macOS/Linux agents planned.
 - No public relay yet — an AI client must be able to reach the device's private address.
 
 ## License
